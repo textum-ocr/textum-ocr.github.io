@@ -20,9 +20,6 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: documentation
     steps:
       - name: Checkout app documentation
         uses: actions/checkout@v6
@@ -33,7 +30,6 @@ jobs:
           sparse-checkout: documentation
 
       - name: Verify the requested app commit
-        working-directory: .
         env:
           APP_SHA: ${{ inputs.app_sha }}
           GH_TOKEN: ${{ github.token }}
@@ -53,16 +49,20 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install documentation dependencies
-        run: uv sync --locked
-
       - name: Build MkDocs site
-        run: uv run --no-sync mkdocs build --clean --strict
+        run: |
+          if [[ -f mkdocs.yml ]]; then
+            uvx --from mkdocs==1.6.1 --with mkdocs-material==9.7.0 --with pymdown-extensions==10.17.1 mkdocs build --strict
+          else
+            cd documentation
+            uv sync --locked
+            uv run --no-sync mkdocs build --strict --site-dir ../site
+          fi
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: ./documentation/site
+          path: ./site
 
   deploy:
     needs: build
