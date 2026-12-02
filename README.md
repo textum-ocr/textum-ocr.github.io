@@ -1,34 +1,14 @@
-# Textum Documentation
+# Textum documentation hosting
 
-This repository contains the documentation for Textum, built with MkDocs.
+This repository publishes [Textum’s documentation](https://textum-ocr.github.io/).
 
-NOTE: The source code for the Textum application itself can be found here: https://codeberg.org/textum/app
+Edit the Markdown, screenshots, MkDocs configuration, and dependencies in
+[textum-ocr/app/documentation](https://github.com/textum-ocr/app/tree/main/documentation).
 
-## Emoji Coding
+The deployment workflow receives an app commit SHA, checks out that commit from
+the app repository, builds the site, and deploys a GitHub Pages artifact.
+Documentation changes merged into the app’s `main` branch trigger deployment
+through the organization’s GitHub App.
 
-To make it easier to see what's relevant for who these emoji codings are used:
-
-- 😀 Users
-- 🛠️ Developers 
-- ▶️ Next Steps
-
-## Serving Locally
-
-```bash
-# install dependencies
-uv sync
-# serve documentation locally
-uv run mkdocs serve
-```
-
-The documentation will be available at `http://127.0.0.1:8000`
-
-## Building
-
-To build the static site:
-
-```bash
-uv run mkdocs build
-```
-
-Output will be in the `site/` directory.
+To redeploy manually, run **Deploy Documentation** in this repository’s Actions
+tab with the full SHA of an app commit on `main`.
